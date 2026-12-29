@@ -148,10 +148,43 @@ async function readJsonSafe(response: Response): Promise<Record<string, unknown>
   throw new Error(raw.slice(0, 180) || `Unexpected server response (HTTP ${response.status}).`);
 }
 
+const localUploadedFiles = new Map<string, Blob>();
+
+async function extractDocxTextInBrowser(file: File): Promise<string> {
+  try {
+    const buffer = await file.arrayBuffer();
+    const mammothMod = await import('mammoth');
+    const extractFn =
+      typeof mammothMod.extractRawText === 'function'
+        ? mammothMod.extractRawText
+        : typeof (mammothMod as unknown as { default?: { extractRawText?: typeof mammothMod.extractRawText } }).default?.extractRawText === 'function'
+        ? (mammothMod as unknown as { default: { extractRawText: typeof mammothMod.extractRawText } }).default.extractRawText
+        : null;
+    if (!extractFn) return '';
+    const result = await extractFn({ arrayBuffer: buffer });
+    return (result.value ?? '').trim().slice(0, 20000);
+  } catch {
+    return '';
+  }
+}
+
 export async function downloadOriginalUploadedFile(
   file: OriginalFileMetadata,
   authToken: string | null
 ): Promise<void> {
+  const cachedBlob = localUploadedFiles.get(file.id);
+  if (cachedBlob) {
+    const url = URL.createObjectURL(cachedBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = file.fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    return;
+  }
+
   const headers: Record<string, string> = {};
   if (authToken) {
     headers.Authorization = `Bearer ${authToken}`;
@@ -380,6 +413,13 @@ export const ImportResumePage: React.FC<ImportResumePageProps> = ({
       formData.append('consent', aiConsent ? 'true' : 'false');
       formData.append('runOcr', aiConsent ? 'true' : 'false');
 
+      if (extMatch[1] === 'docx') {
+        const docxText = await extractDocxTextInBrowser(file);
+        if (docxText) {
+          formData.append('clientExtractedText', docxText);
+        }
+      }
+
       const res = await fetch('/api/resumes/upload', {
         method: 'POST',
         headers: authHeaders,
@@ -396,6 +436,9 @@ export const ImportResumePage: React.FC<ImportResumePageProps> = ({
         ...fileObj,
         extractedText: extractedStr,
       };
+      if (fileMeta.id) {
+        localUploadedFiles.set(fileMeta.id, file);
+      }
       setOriginalFile(fileMeta);
       setRawText(extractedStr);
       setWarnings(Array.isArray(data.warnings) ? (data.warnings as string[]) : []);
