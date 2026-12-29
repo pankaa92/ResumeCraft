@@ -261,14 +261,39 @@ export const onRequestPost = async (context: UploadContext): Promise<Response> =
 
   // Preferred path on Cloudflare Pages: extract directly using Gemini multimodal (PDF) or extracted text (DOCX/DOC)
   if (ext === 'pdf') {
-    if (clientText && !consent) {
+    if (clientText && clientText.length >= 40) {
+      if (consent && apiKey) {
+        try {
+          const aiResult = await extractWithGemini({ apiKey, model, rawText: clientText });
+          return jsonResponse({
+            file: fileMeta,
+            extractedText: aiResult.extractedText || clientText,
+            needsOcr: false,
+            usedOcr: false,
+            structuredContent: aiResult.content,
+            missingFacts: aiResult.missingFacts,
+            warnings: aiResult.extractionNotes,
+          });
+        } catch (err) {
+          const message = err instanceof Error ? err.message : 'Gemini is temporarily busy.';
+          return jsonResponse({
+            file: fileMeta,
+            extractedText: clientText,
+            needsOcr: false,
+            usedOcr: false,
+            attemptedCloudOcr: true,
+            structuredContent: null,
+            warnings: [`${message} Extracted text is ready below — parsed instantly with the offline Local Parser.`],
+          });
+        }
+      }
       return jsonResponse({
         file: fileMeta,
         extractedText: clientText,
         needsOcr: false,
         usedOcr: false,
         structuredContent: null,
-        warnings: ['Text extracted locally in your browser. Enable AI consent to structure it with Gemini, or verify using the offline Local Parser.'],
+        warnings: ['Text extracted instantly in your browser. Review fields below or enable AI consent to structure with Gemini.'],
       });
     }
     if (!consent || !apiKey) {

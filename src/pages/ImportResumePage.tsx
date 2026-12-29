@@ -50,6 +50,7 @@ import {
   parseRawTextLocally,
   runLocalEnhancement,
 } from '../lib/localResumeParser';
+import { extractPdfTextInBrowser } from '../lib/clientPdfExtract';
 import { exportResumeAsJSON, exportResumeAsPDF, exportResumePrintHTML } from '../lib/printExport';
 import { SectionEditorForm } from '../components/resume/SectionEditorForm';
 import { ResumeTemplateEngine } from '../components/resume/ResumeTemplateEngine';
@@ -408,9 +409,24 @@ export const ImportResumePage: React.FC<ImportResumePageProps> = ({
       setStep(2);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'AI extraction failed.';
-      setUploadError(
-        /local parser/i.test(msg) ? msg : `${msg} You can continue using the offline Local Parser below.`
-      );
+      if (params.text.trim()) {
+        const local = parseRawTextLocally(params.text);
+        applyExtractedStructure(
+          local.content,
+          'local',
+          local.missingFacts,
+          [
+            `Gemini AI was temporarily unavailable (${msg.replace(/\s*You can retry.*$/i, '').slice(0, 110)}). Parsed automatically with the offline Local Parser so you can continue right away.`,
+          ],
+          params.file
+        );
+        setUploadError(null);
+        setStep(2);
+      } else {
+        setUploadError(
+          /local parser/i.test(msg) ? msg : `${msg} You can continue using the offline Local Parser below.`
+        );
+      }
     } finally {
       setExtracting(false);
     }
@@ -444,10 +460,19 @@ export const ImportResumePage: React.FC<ImportResumePageProps> = ({
       formData.append('consent', aiConsent ? 'true' : 'false');
       formData.append('runOcr', aiConsent ? 'true' : 'false');
 
+      let browserExtractedText = '';
+      let browserPageCount = 0;
       if (extMatch[1] === 'docx') {
-        const docxText = await extractDocxTextInBrowser(file);
-        if (docxText) {
-          formData.append('clientExtractedText', docxText);
+        browserExtractedText = await extractDocxTextInBrowser(file);
+        if (browserExtractedText) {
+          formData.append('clientExtractedText', browserExtractedText);
+        }
+      } else if (extMatch[1] === 'pdf') {
+        const pdfResult = await extractPdfTextInBrowser(file);
+        browserExtractedText = pdfResult.text;
+        browserPageCount = pdfResult.pageCount;
+        if (browserExtractedText) {
+          formData.append('clientExtractedText', browserExtractedText);
         }
       }
 
@@ -462,9 +487,13 @@ export const ImportResumePage: React.FC<ImportResumePageProps> = ({
       }
 
       const fileObj = (data.file && typeof data.file === 'object' ? data.file : {}) as Omit<OriginalFileMetadata, 'extractedText'>;
-      const extractedStr = typeof data.extractedText === 'string' ? data.extractedText : '';
+      const extractedStr =
+        typeof data.extractedText === 'string' && data.extractedText.trim()
+          ? data.extractedText
+          : browserExtractedText;
       const fileMeta: OriginalFileMetadata = {
         ...fileObj,
+        pageCount: browserPageCount || fileObj.pageCount || 1,
         extractedText: extractedStr,
       };
       if (fileMeta.id) {
