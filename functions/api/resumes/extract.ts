@@ -1,3 +1,5 @@
+import { fetchGeminiWithFallback, readGeminiErrorMessage } from '../../_shared/gemini';
+
 interface ExtractEnv {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
@@ -76,19 +78,13 @@ export const onRequestPost = async (context: ExtractContext): Promise<Response> 
   }
 
   const model = (context.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 40_000);
 
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const geminiRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-goog-api-key': apiKey,
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
+    const { res: geminiRes, model: modelUsed } = await fetchGeminiWithFallback({
+      apiKey,
+      preferredModel: model,
+      timeoutMs: 22_000,
+      body: {
         system_instruction: { parts: [{ text: EXTRACTION_SYSTEM }] },
         contents: [
           {
@@ -104,7 +100,7 @@ export const onRequestPost = async (context: ExtractContext): Promise<Response> 
           responseMimeType: 'application/json',
           temperature: 0.1,
         },
-      }),
+      },
     });
 
     if (!geminiRes.ok) {
@@ -114,7 +110,11 @@ export const onRequestPost = async (context: ExtractContext): Promise<Response> 
       if (geminiRes.status === 429) {
         return jsonResponse({ error: 'AI quota reached. Try again later or use the offline Local Parser.' }, 429);
       }
-      return jsonResponse({ error: `AI extraction returned HTTP ${geminiRes.status}.` }, 502);
+      const detail = await readGeminiErrorMessage(geminiRes);
+      return jsonResponse(
+        { error: detail ? `AI extraction failed (HTTP ${geminiRes.status}): ${detail}` : `AI extraction returned HTTP ${geminiRes.status}.` },
+        502
+      );
     }
 
     const data = (await geminiRes.json()) as {
@@ -130,7 +130,7 @@ export const onRequestPost = async (context: ExtractContext): Promise<Response> 
     return jsonResponse({
       extractedText: rawText,
       usedOcr: false,
-      model,
+      model: modelUsed,
       content: parsed.content && typeof parsed.content === 'object' ? parsed.content : {},
       missingFacts: Array.isArray(parsed.missingFacts) ? parsed.missingFacts.map(String).filter(Boolean).slice(0, 12) : [],
       extractionNotes: Array.isArray(parsed.extractionNotes) ? parsed.extractionNotes.map(String).filter(Boolean).slice(0, 8) : [],
@@ -140,7 +140,5 @@ export const onRequestPost = async (context: ExtractContext): Promise<Response> 
       return jsonResponse({ error: 'AI extraction timed out. Try again or continue with the offline Local Parser.' }, 504);
     }
     return jsonResponse({ error: 'AI extraction failed. Continue using the offline Local Parser below.' }, 502);
-  } finally {
-    clearTimeout(timer);
   }
 };

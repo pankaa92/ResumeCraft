@@ -1,3 +1,5 @@
+import { fetchGeminiWithFallback, readGeminiErrorMessage } from '../../_shared/gemini';
+
 interface UploadEnv {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
@@ -130,66 +132,61 @@ async function extractWithGemini(options: {
     });
   }
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 40_000);
-  try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(options.model)}:generateContent`;
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-goog-api-key': options.apiKey,
+  const { res } = await fetchGeminiWithFallback({
+    apiKey: options.apiKey,
+    preferredModel: options.model,
+    timeoutMs: 22_000,
+    body: {
+      system_instruction: { parts: [{ text: EXTRACTION_SYSTEM }] },
+      contents: [{ role: 'user', parts }],
+      generationConfig: {
+        responseMimeType: 'application/json',
+        temperature: 0.1,
       },
-      signal: controller.signal,
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: EXTRACTION_SYSTEM }] },
-        contents: [{ role: 'user', parts }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.1,
-        },
-      }),
-    });
+    },
+  });
 
-    if (!res.ok) {
-      if (res.status === 401 || res.status === 403) {
-        throw new Error('The GEMINI_API_KEY could not be authorized on Cloudflare Pages.');
-      }
-      if (res.status === 429) {
-        throw new Error('Gemini API quota reached. Try again later or use the offline Local Parser.');
-      }
-      throw new Error(`Gemini extraction failed (HTTP ${res.status}).`);
+  if (!res.ok) {
+    if (res.status === 401 || res.status === 403) {
+      throw new Error('The GEMINI_API_KEY could not be authorized on Cloudflare Pages.');
     }
-
-    const data = (await res.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    };
-    let rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? '';
-    if (!rawJson) {
-      throw new Error('AI extraction returned an empty result.');
+    if (res.status === 429) {
+      throw new Error('Gemini API quota reached. Try again later or use the offline Local Parser.');
     }
-    rawJson = rawJson.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
-    const parsed = JSON.parse(rawJson) as Record<string, unknown>;
-
-    return {
-      extractedText:
-        typeof parsed.extractedText === 'string' && parsed.extractedText.trim()
-          ? parsed.extractedText.trim()
-          : (options.rawText ?? ''),
-      content:
-        parsed.content && typeof parsed.content === 'object'
-          ? (parsed.content as Record<string, unknown>)
-          : {},
-      missingFacts: Array.isArray(parsed.missingFacts)
-        ? parsed.missingFacts.map(String).filter(Boolean).slice(0, 12)
-        : [],
-      extractionNotes: Array.isArray(parsed.extractionNotes)
-        ? parsed.extractionNotes.map(String).filter(Boolean).slice(0, 8)
-        : [],
-    };
-  } finally {
-    clearTimeout(timer);
+    const detail = await readGeminiErrorMessage(res);
+    throw new Error(
+      detail
+        ? `Gemini extraction failed (HTTP ${res.status}): ${detail}`
+        : `Gemini extraction failed (HTTP ${res.status}).`
+    );
   }
+
+  const data = (await res.json()) as {
+    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+  };
+  let rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? '';
+  if (!rawJson) {
+    throw new Error('AI extraction returned an empty result.');
+  }
+  rawJson = rawJson.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+  const parsed = JSON.parse(rawJson) as Record<string, unknown>;
+
+  return {
+    extractedText:
+      typeof parsed.extractedText === 'string' && parsed.extractedText.trim()
+        ? parsed.extractedText.trim()
+        : (options.rawText ?? ''),
+    content:
+      parsed.content && typeof parsed.content === 'object'
+        ? (parsed.content as Record<string, unknown>)
+        : {},
+    missingFacts: Array.isArray(parsed.missingFacts)
+      ? parsed.missingFacts.map(String).filter(Boolean).slice(0, 12)
+      : [],
+    extractionNotes: Array.isArray(parsed.extractionNotes)
+      ? parsed.extractionNotes.map(String).filter(Boolean).slice(0, 8)
+      : [],
+  };
 }
 
 export const onRequestPost = async (context: UploadContext): Promise<Response> => {
@@ -316,6 +313,7 @@ export const onRequestPost = async (context: UploadContext): Promise<Response> =
           extractedText: clientText,
           needsOcr: true,
           usedOcr: false,
+          attemptedCloudOcr: true,
           structuredContent: null,
           warnings: [`${message} You can retry or paste the text below to use the offline Local Parser.`],
         },

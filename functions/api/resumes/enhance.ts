@@ -1,3 +1,5 @@
+import { fetchGeminiWithFallback, readGeminiErrorMessage } from '../../_shared/gemini';
+
 interface EnhanceEnv {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
@@ -76,26 +78,19 @@ ${contentJson}
 
 Return granular reviewable items in "suggestions". Keep "reason" brief and factual.`;
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 40_000);
-
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const geminiRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-goog-api-key': apiKey,
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
+    const { res: geminiRes, model: modelUsed } = await fetchGeminiWithFallback({
+      apiKey,
+      preferredModel: model,
+      timeoutMs: 22_000,
+      body: {
         system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: {
           responseMimeType: 'application/json',
           temperature: 0.25,
         },
-      }),
+      },
     });
 
     if (!geminiRes.ok) {
@@ -105,7 +100,11 @@ Return granular reviewable items in "suggestions". Keep "reason" brief and factu
       if (geminiRes.status === 429) {
         return jsonResponse({ error: 'AI quota reached. Switch to Local Mode or try again later.' }, 429);
       }
-      return jsonResponse({ error: `AI enhancement returned HTTP ${geminiRes.status}.` }, 502);
+      const detail = await readGeminiErrorMessage(geminiRes);
+      return jsonResponse(
+        { error: detail ? `AI enhancement failed (HTTP ${geminiRes.status}): ${detail}` : `AI enhancement returned HTTP ${geminiRes.status}.` },
+        502
+      );
     }
 
     const data = (await geminiRes.json()) as {
@@ -138,14 +137,12 @@ Return granular reviewable items in "suggestions". Keep "reason" brief and factu
       summary: String(parsed.summary ?? ''),
       suggestions,
       missingFacts: Array.isArray(parsed.missingFacts) ? parsed.missingFacts.map(String).filter(Boolean).slice(0, 8) : [],
-      model,
+      model: modelUsed,
     });
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') {
       return jsonResponse({ error: 'AI enhancement timed out. Try again or switch to Local Mode.' }, 504);
     }
     return jsonResponse({ error: 'AI enhancement failed. Switch to Local Mode for offline checks.' }, 502);
-  } finally {
-    clearTimeout(timer);
   }
 };

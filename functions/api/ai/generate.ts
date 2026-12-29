@@ -1,3 +1,5 @@
+import { fetchGeminiWithFallback, readGeminiErrorMessage } from '../../_shared/gemini';
+
 interface AIEnv {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
@@ -137,19 +139,12 @@ export const onRequestPost = async (context: AIContext): Promise<Response> => {
         : undefined,
   });
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 35_000);
-
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const geminiRes = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-goog-api-key': apiKey,
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
+    const { res: geminiRes, model: modelUsed } = await fetchGeminiWithFallback({
+      apiKey,
+      preferredModel: model,
+      timeoutMs: 22_000,
+      body: {
         system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
         generationConfig: {
@@ -165,7 +160,7 @@ export const onRequestPost = async (context: AIContext): Promise<Response> => {
             required: ['content', 'suggestions', 'missingFacts'],
           },
         },
-      }),
+      },
     });
 
     if (!geminiRes.ok) {
@@ -175,7 +170,11 @@ export const onRequestPost = async (context: AIContext): Promise<Response> => {
       if (geminiRes.status === 429) {
         return jsonResponse({ error: 'AI provider quota limit reached. Try again later or use Local Mode.' }, 429);
       }
-      return jsonResponse({ error: `AI provider returned HTTP ${geminiRes.status}.` }, 502);
+      const detail = await readGeminiErrorMessage(geminiRes);
+      return jsonResponse(
+        { error: detail ? `AI provider failed (HTTP ${geminiRes.status}): ${detail}` : `AI provider returned HTTP ${geminiRes.status}.` },
+        502
+      );
     }
 
     const data = (await geminiRes.json()) as {
@@ -197,7 +196,7 @@ export const onRequestPost = async (context: AIContext): Promise<Response> => {
     return jsonResponse({
       task,
       source: 'gemini',
-      model,
+      model: modelUsed,
       cached: false,
       content: typeof parsed.content === 'string' ? parsed.content.trim() : '',
       suggestions: Array.isArray(parsed.suggestions)
@@ -214,7 +213,5 @@ export const onRequestPost = async (context: AIContext): Promise<Response> => {
       return jsonResponse({ error: 'AI request timed out. Try again or switch to Local Mode.' }, 504);
     }
     return jsonResponse({ error: 'AI request failed. Please try again or use Local Mode.' }, 502);
-  } finally {
-    clearTimeout(timer);
   }
 };

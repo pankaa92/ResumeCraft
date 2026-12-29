@@ -335,23 +335,54 @@ export const ImportResumePage: React.FC<ImportResumePageProps> = ({
     setExtracting(true);
     setUploadError(null);
     try {
-      const res = await fetch('/api/resumes/extract', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...authHeaders,
-        },
-        body: JSON.stringify({
-          fileId: params.file.id,
-          guestToken: params.file.guestToken ?? undefined,
-          rawText: params.text,
-          useOcr: params.useOcr,
-          consent: true,
-        }),
-      });
-      const data = await readJsonSafe(res);
-      if (!res.ok) {
-        throw new Error(typeof data.error === 'string' ? data.error : 'AI extraction could not complete.');
+      let data: Record<string, unknown>;
+      const cachedFile = localUploadedFiles.get(params.file.id);
+
+      if (!params.text.trim() && cachedFile instanceof File && params.file.ext === 'pdf') {
+        const retryForm = new FormData();
+        retryForm.append('file', cachedFile);
+        retryForm.append('consent', 'true');
+        retryForm.append('runOcr', 'true');
+        const retryRes = await fetch('/api/resumes/upload', {
+          method: 'POST',
+          headers: authHeaders,
+          body: retryForm,
+        });
+        data = await readJsonSafe(retryRes);
+        if (!retryRes.ok) {
+          throw new Error(typeof data.error === 'string' ? data.error : 'AI extraction could not complete.');
+        }
+        if (!data.structuredContent) {
+          const warnMsg =
+            Array.isArray(data.warnings) && typeof data.warnings[0] === 'string'
+              ? data.warnings[0]
+              : 'AI extraction could not complete.';
+          throw new Error(warnMsg);
+        }
+        data = {
+          ...data,
+          content: data.structuredContent,
+          extractionNotes: data.warnings,
+        };
+      } else {
+        const res = await fetch('/api/resumes/extract', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...authHeaders,
+          },
+          body: JSON.stringify({
+            fileId: params.file.id,
+            guestToken: params.file.guestToken ?? undefined,
+            rawText: params.text,
+            useOcr: params.useOcr,
+            consent: true,
+          }),
+        });
+        data = await readJsonSafe(res);
+        if (!res.ok) {
+          throw new Error(typeof data.error === 'string' ? data.error : 'AI extraction could not complete.');
+        }
       }
 
       const normalized = normalizeExtractedContent(data.content);
@@ -456,7 +487,7 @@ export const ImportResumePage: React.FC<ImportResumePageProps> = ({
           Array.isArray(data.warnings) ? (data.warnings as string[]) : [],
           fileMeta
         );
-      } else if (data.needsOcr && aiConsent) {
+      } else if (data.needsOcr && aiConsent && !data.attemptedCloudOcr) {
         // Upload succeeded immediately; now run OCR as a separate step so the original file is preserved even if OCR fails
         setUploading(false);
         await runAIExtraction({ file: fileMeta, text: extractedStr, useOcr: true });
