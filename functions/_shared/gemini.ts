@@ -5,8 +5,7 @@ export interface GeminiFetchResult {
 
 const DEFAULT_MODEL_CHAIN = [
   'gemini-3.5-flash-lite',
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
+  'gemini-helium',
 ];
 
 function delay(ms: number): Promise<void> {
