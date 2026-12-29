@@ -1,0 +1,6 @@
+{
+  "name": "ResumeCraft AI",
+  "description": "Production-ready AI-powered resume builder with hybrid AI orchestration, live split-screen editor, six customizable ATS-friendly templates, ATS analyzer, cover letter generator, and offline-capable PWA support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

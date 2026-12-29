@@ -1,0 +1,14 @@
+name = "resumecraft-ai"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# Do NOT store secrets in this file.
+# Add these in Cloudflare Pages Dashboard:
+# Workers & Pages -> resumecraft-ai -> Settings -> Variables and Secrets
+#   - GEMINI_API_KEY (Secret)           -> enables /api/ai/generate
+#   - VITE_SUPABASE_URL (Plain text)    -> Supabase Project URL (build-time)
+#   - VITE_SUPABASE_ANON_KEY (Plain)    -> Supabase Anon/Publishable key (build-time, RLS-protected)
+# NEVER expose SUPABASE_SERVICE_ROLE_KEY in any VITE_* variable.
