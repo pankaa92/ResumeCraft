@@ -42,7 +42,7 @@ export async function fetchGeminiWithFallback(options: {
     )
   );
 
-  const perAttemptMs = options.timeoutMs ?? 20_000;
+  const perAttemptMs = options.timeoutMs ?? 45_000;
   let lastResult: GeminiFetchResult | null = null;
 
   for (let i = 0; i < models.length; i++) {
@@ -81,6 +81,13 @@ export async function fetchGeminiWithFallback(options: {
 
       return lastResult;
     } catch (err) {
+      const isAbort = err instanceof Error && err.name === 'AbortError';
+      if (isAbort) {
+        if (i < models.length - 1) {
+          continue;
+        }
+        throw new Error('AI extraction took too long and timed out. Please retry or use the offline Local Parser.');
+      }
       if (i < models.length - 1) {
         await delay(300);
         continue;

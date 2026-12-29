@@ -143,7 +143,7 @@ export const onRequestPost = async (context: AIContext): Promise<Response> => {
     const { res: geminiRes, model: modelUsed } = await fetchGeminiWithFallback({
       apiKey,
       preferredModel: model,
-      timeoutMs: 22_000,
+      timeoutMs: 45_000,
       body: {
         system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
         contents: [{ role: 'user', parts: [{ text: prompt }] }],

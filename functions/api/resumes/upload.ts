@@ -83,7 +83,6 @@ Rules:
 6. Return ONLY valid JSON matching the requested shape.`;
 
 const SCHEMA_EXAMPLE = `{
-  "extractedText": "verbatim readable text from the resume",
   "content": {
     "personal": { "fullName": "", "title": "", "email": "", "phone": "", "location": "", "linkedin": "", "github": "", "portfolio": "" },
     "summary": "",
@@ -124,24 +123,25 @@ async function extractWithGemini(options: {
       },
     });
     parts.push({
-      text: `Read this PDF resume (use OCR if scanned). Transcribe all readable text into "extractedText" and map ONLY explicitly visible facts into "content". Never invent missing data. Return ONLY valid JSON matching:\n${SCHEMA_EXAMPLE}`,
+      text: `Extract ONLY facts explicitly visible in this PDF resume (use OCR if scanned) into compact JSON matching:\n${SCHEMA_EXAMPLE}\nOmit empty optional arrays. Do not invent any data.`,
     });
   } else {
     parts.push({
-      text: `Parse the resume text below into structured JSON. Map ONLY explicitly stated facts into "content". Copy the original text into "extractedText". Return ONLY valid JSON matching:\n${SCHEMA_EXAMPLE}\n\nRESUME TEXT:\n${(options.rawText ?? '').slice(0, 20000)}`,
+      text: `Parse the resume text below into compact JSON matching:\n${SCHEMA_EXAMPLE}\nOmit empty optional arrays. Do not invent any data.\n\nRESUME TEXT:\n${(options.rawText ?? '').slice(0, 20000)}`,
     });
   }
 
   const { res } = await fetchGeminiWithFallback({
     apiKey: options.apiKey,
     preferredModel: options.model,
-    timeoutMs: 22_000,
+    timeoutMs: 45_000,
     body: {
       system_instruction: { parts: [{ text: EXTRACTION_SYSTEM }] },
       contents: [{ role: 'user', parts }],
       generationConfig: {
         responseMimeType: 'application/json',
         temperature: 0.1,
+        maxOutputTokens: 3500,
       },
     },
   });

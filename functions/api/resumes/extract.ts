@@ -83,7 +83,7 @@ export const onRequestPost = async (context: ExtractContext): Promise<Response> 
     const { res: geminiRes, model: modelUsed } = await fetchGeminiWithFallback({
       apiKey,
       preferredModel: model,
-      timeoutMs: 22_000,
+      timeoutMs: 45_000,
       body: {
         system_instruction: { parts: [{ text: EXTRACTION_SYSTEM }] },
         contents: [
