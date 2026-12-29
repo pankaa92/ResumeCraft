@@ -5,16 +5,57 @@
   --font-display: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-navy: #111827;
-  --color-indigo-brand: #635BFF;
-  --color-teal-brand: #0EA5A4;
-  --color-canvas: #F8FAFC;
+  --color-navy: #1E293B;
+  --color-indigo-brand: #5B53F5;
+  --color-teal-brand: #0D9488;
+  --color-canvas: #E6ECF4;
+}
+
+/* Neumorphism Design System Tokens (Light & Dark Mode) */
+:root {
+  --neu-bg: #e6ecf4;
+  --neu-surface: #e6ecf4;
+  --neu-surface-alt: #edf2f8;
+  --neu-shadow-dark: rgba(163, 177, 198, 0.56);
+  --neu-shadow-light: rgba(255, 255, 255, 0.94);
+  --neu-rim: rgba(255, 255, 255, 0.55);
+  --neu-divider: rgba(148, 163, 184, 0.28);
+  --neu-raised: 8px 8px 18px var(--neu-shadow-dark), -8px -8px 18px var(--neu-shadow-light);
+  --neu-raised-lg: 12px 12px 26px var(--neu-shadow-dark), -12px -12px 26px var(--neu-shadow-light);
+  --neu-raised-sm: 4px 4px 10px var(--neu-shadow-dark), -4px -4px 10px var(--neu-shadow-light);
+  --neu-inset: inset 4px 4px 9px var(--neu-shadow-dark), inset -4px -4px 9px var(--neu-shadow-light);
+  --neu-inset-sm: inset 2px 2px 6px var(--neu-shadow-dark), inset -2px -2px 6px var(--neu-shadow-light);
+  --neu-header-shadow: 0 6px 18px rgba(163, 177, 198, 0.42);
+  --neu-primary-shadow: 5px 5px 14px rgba(91, 83, 245, 0.34), -4px -4px 12px rgba(255, 255, 255, 0.85);
+}
+
+.dark {
+  --neu-bg: #1e2430;
+  --neu-surface: #1e2430;
+  --neu-surface-alt: #242b3a;
+  --neu-shadow-dark: rgba(10, 14, 21, 0.72);
+  --neu-shadow-light: rgba(49, 59, 78, 0.58);
+  --neu-rim: rgba(255, 255, 255, 0.05);
+  --neu-divider: rgba(148, 163, 184, 0.14);
+  --neu-raised: 8px 8px 18px var(--neu-shadow-dark), -7px -7px 16px var(--neu-shadow-light);
+  --neu-raised-lg: 12px 12px 26px var(--neu-shadow-dark), -10px -10px 22px var(--neu-shadow-light);
+  --neu-raised-sm: 4px 4px 10px var(--neu-shadow-dark), -4px -4px 9px var(--neu-shadow-light);
+  --neu-inset: inset 4px 4px 9px var(--neu-shadow-dark), inset -4px -4px 9px var(--neu-shadow-light);
+  --neu-inset-sm: inset 2px 2px 6px var(--neu-shadow-dark), inset -2px -2px 6px var(--neu-shadow-light);
+  --neu-header-shadow: 0 6px 20px rgba(10, 14, 21, 0.62);
+  --neu-primary-shadow: 5px 5px 14px rgba(10, 14, 21, 0.6), -3px -3px 10px rgba(124, 117, 255, 0.28);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: var(--neu-bg);
+  }
+
+  body {
+    background-color: var(--neu-bg);
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   h1, h2, h3, h4 {
@@ -25,10 +66,155 @@
   button, a {
     cursor: pointer;
   }
+
+  /* Recessed tactile inputs across the workspace (never inside resume preview sheet) */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.resume-page-sheet *),
+  textarea:not(.resume-page-sheet *),
+  select:not(.resume-page-sheet *) {
+    background-color: var(--neu-surface) !important;
+    border-color: var(--neu-rim) !important;
+    box-shadow: var(--neu-inset-sm);
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.resume-page-sheet *):focus,
+  textarea:not(.resume-page-sheet *):focus,
+  select:not(.resume-page-sheet *):focus {
+    outline: none;
+    border-color: rgba(91, 83, 245, 0.55) !important;
+    box-shadow: var(--neu-inset-sm), 0 0 0 3px rgba(91, 83, 245, 0.16);
+  }
+}
+
+@layer components {
+  /* Explicit Neumorphic helper classes */
+  .neu-canvas {
+    background-color: var(--neu-bg);
+  }
+
+  .neu-header {
+    background-color: var(--neu-surface);
+    border-color: var(--neu-divider);
+    box-shadow: var(--neu-header-shadow);
+  }
+
+  .neu-card {
+    background-color: var(--neu-surface);
+    border: 1px solid var(--neu-rim);
+    box-shadow: var(--neu-raised);
+  }
+
+  .neu-card-lg {
+    background-color: var(--neu-surface);
+    border: 1px solid var(--neu-rim);
+    box-shadow: var(--neu-raised-lg);
+  }
+
+  .neu-inset {
+    background-color: var(--neu-surface);
+    border: 1px solid var(--neu-divider);
+    box-shadow: var(--neu-inset);
+  }
+
+  .neu-btn {
+    background-color: var(--neu-surface);
+    border: 1px solid var(--neu-rim);
+    box-shadow: var(--neu-raised-sm);
+    transition: box-shadow 0.16s ease, transform 0.14s ease, color 0.16s ease;
+  }
+
+  .neu-btn:hover {
+    box-shadow: var(--neu-raised);
+    transform: translateY(-1px);
+  }
+
+  .neu-btn:active {
+    box-shadow: var(--neu-inset-sm);
+    transform: translateY(0);
+  }
+
+  .neu-btn-primary {
+    box-shadow: var(--neu-primary-shadow);
+    transition: box-shadow 0.16s ease, transform 0.14s ease, filter 0.16s ease;
+  }
+
+  .neu-btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+
+  .neu-btn-primary:active {
+    transform: translateY(0);
+    box-shadow: inset 3px 3px 8px rgba(30, 22, 110, 0.35), inset -2px -2px 6px rgba(255, 255, 255, 0.18);
+  }
+
+  /* Apply soft Neumorphic depth to workspace cards across all pages
+     while keeping the actual resume paper sheet crisp white and flat for PDF exports */
+  main :is(.rounded-xl, .rounded-2xl).border:not(.border-dashed):not(.neu-inset):not(.neu-card):not(.neu-card-lg):not(.resume-page-sheet):not(.resume-page-sheet *):not([class*="bg-red-"]):not([class*="bg-amber-"]):not([class*="bg-teal-"]):not([class*="bg-indigo-"]):not([class*="bg-emerald-"]) {
+    background-color: var(--neu-surface);
+    border-color: var(--neu-rim);
+    box-shadow: var(--neu-raised);
+  }
+
+  /* Recessed soft wells for dashed upload dropzones and empty states */
+  main :is(.rounded-xl, .rounded-2xl).border-dashed:not(.resume-page-sheet *):not([class*="bg-indigo-"]) {
+    background-color: var(--neu-surface);
+    box-shadow: var(--neu-inset);
+  }
+
+  /* Tactile raised secondary buttons & recessed segmented tab wells */
+  main button.border:not(.resume-page-sheet *):not(.neu-btn-primary):not([class*="bg-[#635BFF]"]):not([class*="bg-[#111827]"]):not([class*="bg-red-"]):not([class*="bg-emerald-"]):not([class*="bg-teal-"]) {
+    background-color: var(--neu-surface);
+    border-color: var(--neu-rim);
+    box-shadow: var(--neu-raised-sm);
+  }
+
+  main button.border:not(.resume-page-sheet *):not(.neu-btn-primary):not([class*="bg-[#635BFF]"]):not([class*="bg-[#111827]"]):not([class*="bg-red-"]):not([class*="bg-emerald-"]):not([class*="bg-teal-"]):hover {
+    box-shadow: var(--neu-raised);
+  }
+
+  main button.border:not(.resume-page-sheet *):not(.neu-btn-primary):not([class*="bg-[#635BFF]"]):not([class*="bg-[#111827]"]):not([class*="bg-red-"]):not([class*="bg-emerald-"]):not([class*="bg-teal-"]):active {
+    box-shadow: var(--neu-inset-sm);
+  }
+
+  /* Primary Indigo CTA soft glow */
+  button[class*="bg-[#635BFF]"]:not(.resume-page-sheet *),
+  button[class*="bg-[#111827]"]:not(.resume-page-sheet *) {
+    box-shadow: var(--neu-primary-shadow);
+  }
+
+  /* Recessed segmented control tracks */
+  main div[class*="bg-slate-100"]:not(.resume-page-sheet *):not(.overflow-hidden) {
+    background-color: var(--neu-surface);
+    box-shadow: var(--neu-inset-sm);
+  }
+
+  /* Accessible focus ring for keyboard navigation */
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #5B53F5;
+    outline-offset: 2px;
+  }
+
+  /* Keep the resume preview frame crisp white with an elevated paper shadow */
+  .resume-page-sheet {
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16) !important;
+  }
+
+  .dark .resume-page-sheet {
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52) !important;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 /* Resume template print engine — guarantees exact A4 / US Letter pagination,

@@ -44,8 +44,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       </div>
 
       {/* Preferences */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 space-y-5">
-        <h2 className="text-sm font-bold text-[#111827] dark:text-white">Workspace Preferences</h2>
+      <div className="rounded-2xl neu-card p-6 space-y-5">
+        <h2 className="text-sm font-bold text-[#1E293B] dark:text-white">Workspace Preferences</h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -53,7 +53,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <button
               type="button"
               onClick={() => onUpdateSettings({ theme: settings.theme === 'light' ? 'dark' : 'light' })}
-              className="inline-flex w-full items-center justify-between rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-[#111827] dark:text-white"
+              className="inline-flex w-full items-center justify-between rounded-lg neu-btn px-3 py-2 text-sm font-medium text-[#1E293B] dark:text-white"
             >
               <span>{settings.theme === 'light' ? 'Light Mode' : 'Dark Mode'}</span>
               {settings.theme === 'light' ? <Moon className="h-4 w-4 text-slate-500" /> : <Sun className="h-4 w-4 text-amber-400" />}
@@ -99,7 +99,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--neu-divider)] pt-4">
           <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
@@ -113,10 +113,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       </div>
 
       {/* Hybrid AI Consent & Token Optimization */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 space-y-4">
+      <div className="rounded-2xl neu-card p-6 space-y-4">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-[#0EA5A4]" />
-          <h2 className="text-sm font-bold text-[#111827] dark:text-white">AI Privacy &amp; Token Usage</h2>
+          <h2 className="text-sm font-bold text-[#1E293B] dark:text-white">AI Privacy &amp; Token Usage</h2>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -126,18 +126,18 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               Local Mode runs offline with zero external requests. Hybrid Mode uses server-side Gemini only after consent.
             </p>
           </div>
-          <div className="flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1 text-xs font-semibold">
+          <div className="flex gap-1 rounded-xl neu-inset p-1 text-xs font-semibold">
             <button
               type="button"
               onClick={() => onUpdateSettings({ aiMode: 'local' })}
-              className={`rounded-md px-3 py-1.5 ${settings.aiMode === 'local' ? 'bg-white dark:bg-slate-900 text-[#0EA5A4] shadow-sm' : 'text-slate-600 dark:text-slate-400'}`}
+              className={`rounded-lg px-3 py-1.5 transition-all ${settings.aiMode === 'local' ? 'neu-btn text-[#0EA5A4]' : 'text-slate-600 dark:text-slate-400'}`}
             >
               Local Only
             </button>
             <button
               type="button"
               onClick={() => onUpdateSettings({ aiMode: 'hybrid' })}
-              className={`rounded-md px-3 py-1.5 ${settings.aiMode === 'hybrid' ? 'bg-white dark:bg-slate-900 text-[#635BFF] shadow-sm' : 'text-slate-600 dark:text-slate-400'}`}
+              className={`rounded-lg px-3 py-1.5 transition-all ${settings.aiMode === 'hybrid' ? 'neu-btn text-[#5B53F5] dark:text-[#A5B4FC]' : 'text-slate-600 dark:text-slate-400'}`}
             >
               Hybrid AI
             </button>
@@ -153,10 +153,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           Remember my consent to send trimmed resume excerpts to the server AI provider
         </label>
 
-        <div className="grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-800 pt-4 text-xs">
+        <div className="grid grid-cols-3 gap-4 border-t border-[var(--neu-divider)] pt-4 text-xs">
           <div>
             <div className="text-slate-500">Requests Logged</div>
-            <div className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[#111827] dark:text-white">
+            <div className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[#1E293B] dark:text-white">
               {aiUsage.length}
             </div>
           </div>
@@ -176,8 +176,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       </div>
 
       {/* Account & Data Deletion */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 space-y-5">
-        <h2 className="text-sm font-bold text-[#111827] dark:text-white">Account &amp; Data Control</h2>
+      <div className="rounded-2xl neu-card p-6 space-y-5">
+        <h2 className="text-sm font-bold text-[#1E293B] dark:text-white">Account &amp; Data Control</h2>
 
         {user ? (
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -208,7 +208,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 dark:border-slate-800 pt-5">
+        <div className="flex flex-wrap items-center gap-3 border-t border-[var(--neu-divider)] pt-5">
           {!confirmClear ? (
             <button
               type="button"

@@ -57,29 +57,29 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const activeTemplateMeta = TEMPLATES.find((t) => t.id === selectedTemplate) ?? TEMPLATES[0];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#111827] dark:bg-[#0B0F19] dark:text-slate-100">
+    <div className="min-h-screen neu-canvas text-[#1E293B] dark:text-slate-100">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-[#F8FAFC]/90 dark:bg-[#0B0F19]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b neu-header">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
           <button
             type="button"
             onClick={() => onNavigate('landing')}
-            className="text-lg font-extrabold tracking-tight text-[#111827] dark:text-white whitespace-nowrap shrink-0"
+            className="text-lg font-extrabold tracking-tight text-[#1E293B] dark:text-white whitespace-nowrap shrink-0"
           >
             ResumeCraft AI
           </button>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <a href="#templates" className="hover:text-[#111827] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#templates" className="hover:text-[#1E293B] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
               Templates
             </a>
-            <a href="#how-it-works" className="hover:text-[#111827] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#how-it-works" className="hover:text-[#1E293B] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
               How It Works
             </a>
-            <a href="#pricing" className="hover:text-[#111827] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#pricing" className="hover:text-[#1E293B] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
               Plans
             </a>
-            <a href="#faq" className="hover:text-[#111827] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#faq" className="hover:text-[#1E293B] dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
               FAQ
             </a>
           </nav>
@@ -88,7 +88,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate(hasExistingResumes ? 'dashboard' : 'wizard')}
-              className="rounded-lg bg-[#635BFF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5249F5] transition-colors whitespace-nowrap shrink-0"
+              className="rounded-lg neu-btn-primary bg-[#635BFF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#5249F5] transition-all whitespace-nowrap shrink-0"
             >
               {hasExistingResumes ? 'Open Dashboard' : 'Create Resume'}
             </button>
@@ -115,7 +115,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onStartResume('minimal-ats')}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#635BFF] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#5249F5] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 rounded-lg neu-btn-primary bg-[#635BFF] px-6 py-3 text-sm font-semibold text-white hover:bg-[#5249F5] transition-all whitespace-nowrap shrink-0"
                 >
                   Create Resume Free
                   <ArrowRight className="h-4 w-4" />
@@ -123,7 +123,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('dashboard')}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 text-sm font-semibold text-[#111827] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 rounded-lg neu-btn px-5 py-3 text-sm font-semibold text-[#1E293B] dark:text-slate-100 whitespace-nowrap shrink-0"
                 >
                   View Dashboard
                 </button>
@@ -139,19 +139,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[320px] overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900">
-                <img
-                  src={HERO_DESK_URL}
-                  alt="Printed minimalist resume sheets resting on a calm stone desk in natural daylight"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
+              <div className="neu-card-lg rounded-2xl p-2.5 h-full">
+                <div className="relative h-full min-h-[320px] overflow-hidden rounded-xl">
+                  <img
+                    src={HERO_DESK_URL}
+                    alt="Printed minimalist resume sheets resting on a calm stone desk in natural daylight"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>
 
           {/* Full-width workspace utility bar below hero split */}
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800 pt-6">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--neu-divider)] pt-6">
             <div className="flex flex-wrap items-center gap-6 text-sm text-slate-600 dark:text-slate-300">
               <button
                 type="button"
@@ -188,7 +190,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 type="button"
                 onClick={onToggleTheme}
                 aria-label="Toggle color theme"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-lg neu-btn px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0"
               >
                 {theme === 'light' ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
                 {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
@@ -198,12 +200,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </section>
 
         {/* Interactive Template Preview Showcase */}
-        <section id="templates" className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] py-20">
+        <section id="templates" className="border-t border-[var(--neu-divider)] neu-canvas py-20">
           <div className="mx-auto max-w-6xl px-6">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="text-xs font-semibold tracking-wide text-[#635BFF]">Template Gallery</p>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111827] dark:text-white">
+                <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1E293B] dark:text-white">
                   One content model. {TEMPLATES.length} tailored layouts.
                 </h2>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -213,23 +215,23 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={() => onStartResume(selectedTemplate)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#111827] dark:bg-white px-5 py-2.5 text-sm font-semibold text-white dark:text-[#111827] hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-lg neu-btn-primary bg-[#111827] dark:bg-white px-5 py-2.5 text-sm font-semibold text-white dark:text-[#111827] hover:bg-slate-800 dark:hover:bg-slate-200 transition-all whitespace-nowrap shrink-0"
               >
                 Use {activeTemplateMeta.name}
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-2">
+            <div className="mt-8 flex flex-wrap gap-2.5">
               {TEMPLATES.map((tpl) => (
                 <button
                   key={tpl.id}
                   type="button"
                   onClick={() => setSelectedTemplate(tpl.id)}
-                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                     selectedTemplate === tpl.id
-                      ? 'bg-[#635BFF] text-white'
-                      : 'border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
+                      ? 'neu-btn-primary bg-[#635BFF] text-white'
+                      : 'neu-btn text-slate-700 dark:text-slate-300'
                   }`}
                 >
                   {tpl.name}
@@ -238,7 +240,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900/60 p-6 lg:col-span-4">
+              <div className="flex flex-col justify-between rounded-2xl neu-card p-6 lg:col-span-4">
                 <div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">
                     <span>{activeTemplateMeta.category}</span>
@@ -247,30 +249,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       {activeTemplateMeta.atsFriendly ? 'ATS-Friendly Layout' : 'Visual Editorial Layout'}
                     </span>
                   </div>
-                  <h3 className="mt-3 text-xl font-bold text-[#111827] dark:text-white">
+                  <h3 className="mt-3 text-xl font-bold text-[#1E293B] dark:text-white">
                     {activeTemplateMeta.name}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {activeTemplateMeta.description}
                   </p>
-                  <div className="mt-6 border-t border-slate-200 dark:border-slate-800 pt-5 text-xs text-slate-600 dark:text-slate-400">
-                    <div className="font-semibold text-[#111827] dark:text-slate-200">Best suited for</div>
+                  <div className="mt-6 border-t border-[var(--neu-divider)] pt-5 text-xs text-slate-600 dark:text-slate-400">
+                    <div className="font-semibold text-[#1E293B] dark:text-slate-200">Best suited for</div>
                     <p className="mt-1 leading-relaxed">{activeTemplateMeta.recommendedFor}</p>
-                    <div className="mt-4 font-semibold text-[#111827] dark:text-slate-200">Default typography</div>
+                    <div className="mt-4 font-semibold text-[#1E293B] dark:text-slate-200">Default typography</div>
                     <p className="mt-1">{activeTemplateMeta.defaultFont}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigate('templates')}
-                  className="mt-6 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-2.5 text-sm font-semibold text-[#111827] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  className="mt-6 w-full rounded-lg neu-btn py-2.5 text-sm font-semibold text-[#1E293B] dark:text-slate-100"
                 >
                   Compare All Templates
                 </button>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 p-4 lg:col-span-8">
-                <div className="mx-auto max-h-[540px] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+              <div className="overflow-hidden rounded-2xl neu-inset p-4 lg:col-span-8">
+                <div className="mx-auto max-h-[540px] overflow-hidden rounded-lg bg-white shadow-lg">
                   <div className="origin-top-left scale-[0.58] sm:scale-[0.72] lg:scale-[0.68]" style={{ width: '210mm', height: '145mm' }}>
                     <ResumeTemplateEngine
                       content={sampleContent}
@@ -303,17 +305,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Built around an honest, token-efficient architecture that saves you time without hiding your data behind mandatory paywalls or fabricated claims.
               </p>
-              <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
-                <img
-                  src={EDITORIAL_REVIEW_URL}
-                  alt="Typography sheets and grid layout on a desk bathed in morning light"
-                  referrerPolicy="no-referrer"
-                  className="h-56 w-full object-cover"
-                />
+              <div className="mt-6 neu-card rounded-2xl p-2">
+                <div className="overflow-hidden rounded-xl">
+                  <img
+                    src={EDITORIAL_REVIEW_URL}
+                    alt="Typography sheets and grid layout on a desk bathed in morning light"
+                    referrerPolicy="no-referrer"
+                    className="h-56 w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="flex flex-col justify-center divide-y divide-slate-200 dark:divide-slate-800 lg:col-span-7">
+            <div className="flex flex-col justify-center divide-y divide-[var(--neu-divider)] lg:col-span-7">
               {[
                 {
                   step: '01. Start instantly in the guided wizard',
@@ -342,18 +346,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </section>
 
         {/* Hybrid AI Feature Highlights */}
-        <section className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] py-20">
+        <section className="border-t border-[var(--neu-divider)] neu-canvas py-20">
           <div className="mx-auto max-w-6xl px-6">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-wide text-[#635BFF]">Hybrid AI Architecture</p>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111827] dark:text-white">
+              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1E293B] dark:text-white">
                 Smarter writing with strict privacy and zero hallucinations
               </h2>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-12">
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900 p-6 md:col-span-7">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#111827] dark:text-white">
+              <div className="rounded-2xl neu-card p-6 md:col-span-7">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#1E293B] dark:text-white">
                   <ShieldCheck className="h-4 w-4 text-[#0EA5A4]" />
                   Fact-grounded prompts &amp; explicit consent
                 </div>
@@ -361,8 +365,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   Before any resume text leaves your browser for server-side Gemini processing, ResumeCraft asks for your explicit approval. The prompt layer strictly forbids inventing degrees, employers, dates, or statistics—instead listing missing facts for you to verify.
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900 p-6 md:col-span-5">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#111827] dark:text-white">
+              <div className="rounded-2xl neu-card p-6 md:col-span-5">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#1E293B] dark:text-white">
                   <FileText className="h-4 w-4 text-[#635BFF]" />
                   Token caching &amp; local fallback
                 </div>
@@ -384,9 +388,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-7">
+            <div className="rounded-2xl neu-card p-7">
               <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">For individual job seekers</div>
-              <h3 className="mt-2 text-2xl font-extrabold text-[#111827] dark:text-white">Free</h3>
+              <h3 className="mt-2 text-2xl font-extrabold text-[#1E293B] dark:text-white">Free</h3>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">$0 · No account required for local mode</p>
               <ul className="mt-6 space-y-3 text-sm text-slate-700 dark:text-slate-300">
                 {[
@@ -406,15 +410,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={() => onStartResume('minimal-ats')}
-                className="mt-8 w-full rounded-lg bg-[#635BFF] py-2.5 text-sm font-semibold text-white hover:bg-[#5249F5] transition-colors"
+                className="mt-8 w-full rounded-lg neu-btn-primary bg-[#635BFF] py-2.5 text-sm font-semibold text-white hover:bg-[#5249F5] transition-all"
               >
                 Start Free Now
               </button>
             </div>
 
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-7">
+            <div className="rounded-2xl neu-card p-7">
               <div className="text-xs font-semibold text-[#635BFF]">For high-volume applications</div>
-              <h3 className="mt-2 text-2xl font-extrabold text-[#111827] dark:text-white">Hybrid Pro (Self-Hosted Ready)</h3>
+              <h3 className="mt-2 text-2xl font-extrabold text-[#1E293B] dark:text-white">Hybrid Pro (Self-Hosted Ready)</h3>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Bring your own server key or Supabase deployment</p>
               <ul className="mt-6 space-y-3 text-sm text-slate-700 dark:text-slate-300">
                 {[
@@ -434,7 +438,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('auth')}
-                className="mt-8 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 py-2.5 text-sm font-semibold text-[#111827] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="mt-8 w-full rounded-lg neu-btn py-2.5 text-sm font-semibold text-[#1E293B] dark:text-slate-100"
               >
                 Create Sync Account
               </button>
@@ -443,20 +447,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] py-20">
+        <section id="faq" className="border-t border-[var(--neu-divider)] neu-canvas py-20">
           <div className="mx-auto max-w-4xl px-6">
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#111827] dark:text-white">
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#1E293B] dark:text-white">
               Frequently asked questions
             </h2>
-            <div className="mt-8 divide-y divide-slate-200 dark:divide-slate-800">
+            <div className="mt-8 space-y-3">
               {FAQS.map((item, idx) => {
                 const open = openFaq === idx;
                 return (
-                  <div key={item.q} className="py-5">
+                  <div key={item.q} className="rounded-xl neu-card px-5 py-4">
                     <button
                       type="button"
                       onClick={() => setOpenFaq(open ? null : idx)}
-                      className="flex w-full items-center justify-between gap-4 text-left text-base font-semibold text-[#111827] dark:text-white"
+                      className="flex w-full items-center justify-between gap-4 text-left text-base font-semibold text-[#1E293B] dark:text-white"
                     >
                       <span>{item.q}</span>
                       <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -475,10 +479,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </main>
 
       {/* Quiet Footer */}
-      <footer className="border-t border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0B0F19] py-10">
+      <footer className="border-t border-[var(--neu-divider)] neu-canvas py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center">
           <div>
-            <div className="text-sm font-extrabold text-[#111827] dark:text-white">ResumeCraft AI</div>
+            <div className="text-sm font-extrabold text-[#1E293B] dark:text-white">ResumeCraft AI</div>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Local-first privacy · Advisory ATS tools · Built for reliable career documents.
             </p>

@@ -192,16 +192,16 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
   );
 
   return (
-    <div className="print-scroll-reset flex h-[calc(100vh-4rem)] flex-col overflow-hidden bg-[#F8FAFC] dark:bg-[#0B0F19]">
+    <div className="print-scroll-reset flex h-[calc(100vh-4rem)] flex-col overflow-hidden neu-canvas">
       {/* Editor Toolbar */}
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-4 py-2.5">
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[var(--neu-divider)] neu-header px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-3">
           <input
             type="text"
             aria-label="Resume title"
             value={resume.title}
             onChange={(e) => onUpdate({ ...resume, title: e.target.value, updatedAt: new Date().toISOString() }, false)}
-            className="w-44 truncate rounded-md border border-transparent bg-transparent px-2 py-1 text-sm font-bold text-[#111827] dark:text-white hover:border-slate-200 dark:hover:border-slate-700 focus:border-[#635BFF] focus:outline-none sm:w-60"
+            className="w-44 truncate rounded-lg border px-2.5 py-1 text-sm font-bold text-[#1E293B] dark:text-white focus:outline-none sm:w-60"
           />
           <span className="hidden text-xs text-slate-500 dark:text-slate-400 lg:inline whitespace-nowrap">
             {saveStatus} · <span className="font-mono tabular-nums">{resume.completionScore}%</span> complete · v{resume.version}
@@ -282,8 +282,8 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
       )}
 
       {/* Mobile Tab Switcher (dedicated single-column experience) */}
-      <div className="no-print flex border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-4 py-2 lg:hidden">
-        <div className="flex w-full gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
+      <div className="no-print flex border-b border-[var(--neu-divider)] neu-canvas px-4 py-2 lg:hidden">
+        <div className="flex w-full gap-1 rounded-xl neu-inset p-1">
           {([
             ['edit', 'Edit'],
             ['preview', 'Preview'],
@@ -293,9 +293,9 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
               key={key}
               type="button"
               onClick={() => setMobileTab(key)}
-              className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors ${
+              className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition-all ${
                 mobileTab === key
-                  ? 'bg-white dark:bg-slate-900 text-[#111827] dark:text-white shadow-sm'
+                  ? 'neu-btn text-[#1E293B] dark:text-white'
                   : 'text-slate-600 dark:text-slate-400'
               }`}
             >
@@ -308,8 +308,8 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
       {/* Main Split-Screen Workspace */}
       <div className="print-scroll-reset flex min-h-0 flex-1 overflow-hidden">
         {/* Left Section Navigation Sidebar (desktop) */}
-        <aside className="no-print hidden w-60 shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] lg:flex">
-          <div className="flex border-b border-slate-200 dark:border-slate-800 p-2 text-xs font-semibold">
+        <aside className="no-print hidden w-60 shrink-0 flex-col border-r border-[var(--neu-divider)] neu-canvas lg:flex">
+          <div className="flex gap-1 border-b border-[var(--neu-divider)] p-2 text-xs font-semibold">
             {([
               ['content', 'Sections'],
               ['design', 'Design'],
@@ -319,9 +319,9 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
                 key={tab}
                 type="button"
                 onClick={() => setWorkspaceTab(tab)}
-                className={`flex-1 rounded-md py-1.5 transition-colors ${
+                className={`flex-1 rounded-lg py-1.5 transition-all ${
                   workspaceTab === tab
-                    ? 'bg-slate-100 dark:bg-slate-800 text-[#111827] dark:text-white'
+                    ? 'neu-inset text-[#5B53F5] dark:text-[#A5B4FC]'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -330,7 +330,7 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
             ))}
           </div>
 
-          <div className="flex-1 overflow-y-auto p-2 space-y-0.5">
+          <div className="flex-1 overflow-y-auto p-2.5 space-y-1">
             {sectionOrder.map((key, idx) => {
               const hidden = resume.hiddenSections.includes(key);
               const active = workspaceTab === 'content' && activeSection === key;
@@ -359,12 +359,12 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
                     setDraggedSection(null);
                     setDragOverSection(null);
                   }}
-                  className={`group flex items-center justify-between gap-1 rounded-lg px-2 py-1.5 transition-colors ${
+                  className={`group flex items-center justify-between gap-1 rounded-lg px-2 py-1.5 transition-all ${
                     isDropTarget
                       ? 'border border-dashed border-[#635BFF] bg-indigo-50/70 dark:bg-indigo-950/30'
                       : active
-                      ? 'bg-indigo-50 dark:bg-indigo-950/40 text-[#635BFF]'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                      ? 'neu-btn text-[#5B53F5] dark:text-[#A5B4FC]'
+                      : 'text-slate-700 dark:text-slate-300 hover:bg-white/35 dark:hover:bg-white/5'
                   } ${draggedSection === key ? 'opacity-50' : ''}`}
                 >
                   {key !== 'personal' ? (
@@ -425,17 +425,17 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
 
         {/* Center Editing Workspace */}
         <section
-          className={`no-print flex min-w-0 flex-1 flex-col overflow-y-auto bg-white dark:bg-[#0B0F19] lg:max-w-[540px] lg:border-r lg:border-slate-200 lg:dark:border-slate-800 ${
+          className={`no-print flex min-w-0 flex-1 flex-col overflow-y-auto neu-canvas lg:max-w-[540px] lg:border-r lg:border-[var(--neu-divider)] ${
             mobileTab === 'edit' ? 'flex' : 'hidden lg:flex'
           }`}
         >
           {/* Mobile Section & Design Switcher */}
-          <div className="flex gap-1.5 overflow-x-auto border-b border-slate-200 dark:border-slate-800 p-3 lg:hidden">
+          <div className="flex gap-1.5 overflow-x-auto border-b border-[var(--neu-divider)] p-3 lg:hidden">
             <button
               type="button"
               onClick={() => setWorkspaceTab('design')}
-              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${
-                workspaceTab === 'design' ? 'bg-[#635BFF] text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+              className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+                workspaceTab === 'design' ? 'neu-btn-primary bg-[#635BFF] text-white' : 'neu-btn text-slate-700 dark:text-slate-200'
               }`}
             >
               Design
@@ -884,11 +884,11 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
 
         {/* Right Live Resume Preview */}
         <section
-          className={`print-scroll-reset flex min-w-0 flex-1 flex-col bg-slate-200/70 dark:bg-slate-950 ${
+          className={`print-scroll-reset flex min-w-0 flex-1 flex-col bg-[#DCE4F0] dark:bg-[#171C26] ${
             mobileTab === 'preview' ? 'flex' : 'hidden lg:flex'
           }`}
         >
-          <div className="no-print flex items-center justify-between border-b border-slate-300/70 dark:border-slate-800 bg-white/80 dark:bg-[#0F172A]/80 px-4 py-2 text-xs">
+          <div className="no-print flex items-center justify-between border-b border-[var(--neu-divider)] neu-header px-4 py-2 text-xs">
             <span className="font-medium text-slate-600 dark:text-slate-400">
               Live Preview · {resume.design.pageSize} · {activeTemplate.name}
             </span>
@@ -896,7 +896,7 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewZoom((z) => Math.max(0.45, Number((z - 0.1).toFixed(2))))}
-                className="rounded border border-slate-200 dark:border-slate-700 px-2 py-0.5 font-mono"
+                className="rounded-lg neu-btn px-2 py-0.5 font-mono"
               >
                 -
               </button>
@@ -906,7 +906,7 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewZoom((z) => Math.min(1.1, Number((z + 0.1).toFixed(2))))}
-                className="rounded border border-slate-200 dark:border-slate-700 px-2 py-0.5 font-mono"
+                className="rounded-lg neu-btn px-2 py-0.5 font-mono"
               >
                 +
               </button>
@@ -939,7 +939,7 @@ export const ResumeEditorPage: React.FC<ResumeEditorPageProps> = ({
         {/* Optional Docked AI Panel (Desktop) or Tab (Mobile) */}
         {(showAIPanel || mobileTab === 'ai') && (
           <aside
-            className={`no-print border-l border-slate-200 dark:border-slate-800 ${
+            className={`no-print border-l border-[var(--neu-divider)] neu-canvas ${
               mobileTab === 'ai' ? 'flex w-full' : 'hidden lg:flex lg:w-80 xl:w-96 shrink-0'
             }`}
           >

@@ -528,20 +528,20 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#111827] dark:bg-[#0B0F19] dark:text-slate-100">
+    <div className="min-h-screen neu-canvas text-[#1E293B] dark:text-slate-100">
       {/* Application Workspace Header */}
-      <header className="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A]">
+      <header className="no-print sticky top-0 z-40 border-b neu-header">
         <div className="flex h-16 items-center justify-between gap-6 px-4 sm:px-6">
           <div className="flex items-center gap-6">
             <button
               type="button"
               onClick={() => navigate('landing')}
-              className="text-base font-extrabold tracking-tight text-[#111827] dark:text-white whitespace-nowrap shrink-0"
+              className="text-base font-extrabold tracking-tight text-[#1E293B] dark:text-white whitespace-nowrap shrink-0"
             >
               ResumeCraft AI
             </button>
 
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-1.5 rounded-xl neu-inset p-1">
               {NAV_ITEMS.map((item) => {
                 const active = route === item.route || (item.route === 'editor' && route === 'wizard');
                 return (
@@ -549,10 +549,10 @@ export default function App() {
                     key={item.route}
                     type="button"
                     onClick={() => navigate(item.route)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-indigo-50 dark:bg-indigo-950/50 text-[#635BFF]'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#111827] dark:hover:text-white'
+                        ? 'neu-btn text-[#5B53F5] dark:text-[#A5B4FC]'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#1E293B] dark:hover:text-white'
                     }`}
                   >
                     {item.label}
@@ -562,7 +562,7 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <div className="hidden sm:block">
               <PWAInstallButton />
             </div>
@@ -570,14 +570,14 @@ export default function App() {
               type="button"
               aria-label="Toggle theme"
               onClick={() => updateSettings({ theme: settings.theme === 'light' ? 'dark' : 'light' })}
-              className="rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="rounded-lg neu-btn p-2 text-slate-600 dark:text-slate-300"
             >
               {settings.theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={() => navigate('auth')}
-              className="hidden rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 sm:inline-flex whitespace-nowrap"
+              className="hidden rounded-lg neu-btn px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 sm:inline-flex whitespace-nowrap"
             >
               {user ? user.fullName.split(' ')[0] : 'Sign In'}
             </button>
@@ -585,7 +585,7 @@ export default function App() {
               type="button"
               aria-label="Toggle navigation menu"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="rounded-lg border border-slate-200 dark:border-slate-700 p-2 text-slate-700 dark:text-slate-200 md:hidden"
+              className="rounded-lg neu-btn p-2 text-slate-700 dark:text-slate-200 md:hidden"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -594,26 +594,29 @@ export default function App() {
 
         {/* Mobile Drawer Nav */}
         {mobileMenuOpen && (
-          <div className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-4 py-3 md:hidden">
-            <div className="grid grid-cols-2 gap-1.5">
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.route}
-                  type="button"
-                  onClick={() => navigate(item.route)}
-                  className={`rounded-lg px-3 py-2 text-left text-xs font-semibold ${
-                    route === item.route
-                      ? 'bg-indigo-50 dark:bg-indigo-950/50 text-[#635BFF]'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+          <div className="border-t border-[var(--neu-divider)] neu-canvas px-4 py-3 md:hidden">
+            <div className="grid grid-cols-2 gap-2">
+              {NAV_ITEMS.map((item) => {
+                const active = route === item.route || (item.route === 'editor' && route === 'wizard');
+                return (
+                  <button
+                    key={item.route}
+                    type="button"
+                    onClick={() => navigate(item.route)}
+                    className={`rounded-lg px-3 py-2 text-left text-xs font-semibold transition-all ${
+                      active
+                        ? 'neu-inset text-[#5B53F5] dark:text-[#A5B4FC]'
+                        : 'neu-btn text-slate-700 dark:text-slate-300'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
               <button
                 type="button"
                 onClick={() => navigate('auth')}
-                className="col-span-2 mt-1 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-center text-xs font-semibold text-slate-800 dark:text-slate-200"
+                className="col-span-2 mt-1 rounded-lg neu-btn px-3 py-2 text-center text-xs font-semibold text-slate-800 dark:text-slate-200"
               >
                 {user ? `Account (${user.email})` : 'Sign In / Cloud Sync'}
               </button>

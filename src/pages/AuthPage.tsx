@@ -78,7 +78,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   if (user) {
     return (
       <div className="mx-auto max-w-lg px-6 py-16">
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-8">
+        <div className="rounded-2xl neu-card-lg p-8">
           <div className="flex items-center gap-3 text-[#0EA5A4]">
             <CheckCircle2 className="h-5 w-5" />
             <span className="text-sm font-semibold">Signed in</span>
@@ -120,8 +120,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         Continue as guest
       </button>
 
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-8 shadow-sm">
-        <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] dark:text-white">
+      <div className="rounded-2xl neu-card-lg p-8">
+        <h1 className="text-2xl font-extrabold tracking-tight text-[#1E293B] dark:text-white">
           {mode === 'login' ? 'Sign in to sync' : mode === 'register' ? 'Create free account' : 'Recover password'}
         </h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
@@ -130,7 +130,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
             : 'Optional account sync keeps your resumes backed up across sessions and devices.'}
         </p>
 
-        <div className="mt-6 flex gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
+        <div className="mt-6 flex gap-1 rounded-xl neu-inset p-1">
           {(['login', 'register', 'recover'] as const).map((tab) => (
             <button
               key={tab}
@@ -140,10 +140,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 setError(null);
                 setNotice(null);
               }}
-              className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition-all whitespace-nowrap ${
                 mode === tab
-                  ? 'bg-white dark:bg-slate-900 text-[#111827] dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-[#111827] dark:hover:text-white'
+                  ? 'neu-btn text-[#1E293B] dark:text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-[#1E293B] dark:hover:text-white'
               }`}
             >
               {tab === 'login' ? 'Sign In' : tab === 'register' ? 'Register' : 'Recover'}
@@ -229,7 +229,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-200 dark:border-slate-800 pt-5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+        <div className="mt-6 border-t border-[var(--neu-divider)] pt-5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
           {isSupabaseConfigured
             ? 'Connected to Supabase Auth with Row Level Security so only your signed-in account can read or modify your resumes.'
             : 'Running in local account mode. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your hosting environment to connect directly to Supabase Auth & cloud sync.'}

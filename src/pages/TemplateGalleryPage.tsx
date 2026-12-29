@@ -41,12 +41,12 @@ export const TemplateGalleryPage: React.FC<TemplateGalleryPageProps> = ({
           </p>
         </div>
 
-        <div className="flex gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
+        <div className="flex gap-1 rounded-xl neu-inset p-1">
           <button
             type="button"
             onClick={() => setFilter('all')}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-              filter === 'all' ? 'bg-white dark:bg-slate-900 text-[#111827] dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap ${
+              filter === 'all' ? 'neu-btn text-[#1E293B] dark:text-white' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             All ({TEMPLATES.length})
@@ -54,8 +54,8 @@ export const TemplateGalleryPage: React.FC<TemplateGalleryPageProps> = ({
           <button
             type="button"
             onClick={() => setFilter('ats')}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-              filter === 'ats' ? 'bg-white dark:bg-slate-900 text-[#111827] dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap ${
+              filter === 'ats' ? 'neu-btn text-[#1E293B] dark:text-white' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             ATS-Friendly ({TEMPLATES.filter((t) => t.atsFriendly).length})
@@ -63,8 +63,8 @@ export const TemplateGalleryPage: React.FC<TemplateGalleryPageProps> = ({
           <button
             type="button"
             onClick={() => setFilter('two-column')}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-              filter === 'two-column' ? 'bg-white dark:bg-slate-900 text-[#111827] dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap ${
+              filter === 'two-column' ? 'neu-btn text-[#1E293B] dark:text-white' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             Two-Column ({TEMPLATES.filter((t) => twoColIds.includes(t.id)).length})
@@ -79,10 +79,10 @@ export const TemplateGalleryPage: React.FC<TemplateGalleryPageProps> = ({
           return (
             <div
               key={tpl.id}
-              className="flex flex-col overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A]"
+              className="flex flex-col overflow-hidden rounded-2xl neu-card"
             >
-              <div className="h-64 overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 p-3">
-                <div className="mx-auto h-full w-full overflow-hidden rounded border border-slate-200 bg-white shadow-sm">
+              <div className="h-64 overflow-hidden border-b border-[var(--neu-divider)] bg-[#DCE4F0] dark:bg-[#171C26] p-3">
+                <div className="mx-auto h-full w-full overflow-hidden rounded-md bg-white shadow-md">
                   <div className="origin-top-left scale-[0.42]" style={{ width: '210mm', height: '297mm' }}>
                     <ResumeTemplateEngine
                       content={previewContent}

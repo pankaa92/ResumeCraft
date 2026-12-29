@@ -19,7 +19,7 @@ export default defineConfig(() => {
           short_name: 'ResumeCraft',
           description: 'Create, edit, customize, analyze, and export professional ATS-friendly resumes.',
           theme_color: '#635BFF',
-          background_color: '#F8FAFC',
+          background_color: '#E6ECF4',
           display: 'standalone',
           start_url: '/',
           scope: '/',

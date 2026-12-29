@@ -147,17 +147,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       </div>
 
       {/* Two Primary Quick-Start Action Cards */}
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <button
           type="button"
           onClick={onCreateFromWizard}
-          className="flex items-start gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 text-left transition-colors hover:border-[#635BFF]"
+          className="flex items-start gap-4 rounded-2xl neu-card p-4 text-left transition-all hover:-translate-y-0.5"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-[#635BFF]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl neu-inset text-[#635BFF]">
             <FilePlus2 className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-bold text-[#111827] dark:text-white">
+            <div className="text-sm font-bold text-[#1E293B] dark:text-white">
               Create New Resume
             </div>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -169,13 +169,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         <button
           type="button"
           onClick={onOpenImport}
-          className="flex items-start gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-4 text-left transition-colors hover:border-[#0EA5A4]"
+          className="flex items-start gap-4 rounded-2xl neu-card p-4 text-left transition-all hover:-translate-y-0.5"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-50 dark:bg-teal-950/50 text-[#0EA5A4]">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl neu-inset text-[#0EA5A4]">
             <Upload className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-bold text-[#111827] dark:text-white">
+            <div className="text-sm font-bold text-[#1E293B] dark:text-white">
               Upload Existing Resume
             </div>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -187,7 +187,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       {/* Recently Edited Spotlight */}
       {mostRecent && !query && (
-        <div className="mt-6 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl neu-card p-5 sm:flex-row sm:items-center">
           <div>
             <div className="text-xs text-slate-500 dark:text-slate-400">
               <span>Recently edited</span>
@@ -222,7 +222,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           />
         </div>
 
-        <div className="flex items-center gap-1 rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
+        <div className="flex items-center gap-1 rounded-xl neu-inset p-1">
           {([
             ['updated', 'Recent'],
             ['title', 'Name'],
@@ -232,10 +232,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               key={key}
               type="button"
               onClick={() => setSortBy(key)}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap ${
                 sortBy === key
-                  ? 'bg-white dark:bg-slate-900 text-[#111827] dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-[#111827] dark:hover:text-white'
+                  ? 'neu-btn text-[#1E293B] dark:text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-[#1E293B] dark:hover:text-white'
               }`}
             >
               {label}
@@ -246,7 +246,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       {/* Empty State or Resume Grid */}
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-6 py-16 text-center">
+        <div className="mt-10 rounded-2xl neu-inset px-6 py-16 text-center">
           <FileText className="mx-auto h-9 w-9 text-slate-400" />
           <h2 className="mt-4 text-lg font-bold text-[#111827] dark:text-white">
             {query ? 'No matching resumes found' : 'Create your first resume'}
@@ -291,7 +291,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             return (
               <div
                 key={resume.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-5 transition-colors hover:border-slate-300 dark:hover:border-slate-700"
+                className="flex flex-col justify-between rounded-2xl neu-card p-5 transition-all hover:-translate-y-0.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -348,7 +348,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         {resume.completionScore}%
                       </span>
                     </div>
-                    <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full neu-inset">
                       <div
                         className="h-full rounded-full transition-all"
                         style={{
@@ -361,7 +361,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </div>
 
                 {/* Actions */}
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-3.5">
+                <div className="mt-5 flex items-center justify-between border-t border-[var(--neu-divider)] pt-3.5">
                   <button
                     type="button"
                     onClick={() => onEdit(resume.id)}
